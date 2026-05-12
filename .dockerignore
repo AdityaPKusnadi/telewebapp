@@ -1,0 +1,9 @@
+# Local / build artefacts
+.deploy/
+.deploy_admin_pass.txt
+data/
+*.sqlite
+.git/
+.gitignore
+README.md
+node_modules/

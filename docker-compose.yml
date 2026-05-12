@@ -1,0 +1,23 @@
+services:
+  tele-web:
+    build: .
+    container_name: tele-web
+    restart: unless-stopped
+    ports:
+      - "4100:80"
+    volumes:
+      - /var/lib/telewebapp:/var/lib/telewebapp
+    environment:
+      - TZ=Asia/Jakarta
+      - RUGRADER_DB_HOST=rugrader-db
+      - RUGRADER_DB_PORT=3306
+      - RUGRADER_DB_NAME=rugrader_pro
+      - RUGRADER_DB_USER=root
+      - RUGRADER_DB_PASS=RugR4d3r_S3cur3!
+    networks:
+      - rugrader-network
+
+networks:
+  rugrader-network:
+    external: true
+    name: purchaserugrader_rugrader-network
